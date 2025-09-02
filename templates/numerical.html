@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Numerical Data RA Prediction</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f4f4f4; padding: 20px; }
+        h2 { text-align: center; }
+        form {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            max-width: 500px;
+            margin: auto;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        label { font-weight: bold; }
+        input, select {
+            width: 100%;
+            padding: 8px;
+            margin-bottom: 15px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+        button {
+            background-color: #4CAF50;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        button:hover { background-color: #45a049; }
+        table {
+            width: 100%;
+            margin-top: 20px;
+            border-collapse: collapse;
+            background: white;
+        }
+        th, td {
+            border: 1px solid #ccc;
+            padding: 8px;
+            text-align: center;
+        }
+        th { background-color: #f2f2f2; }
+    </style>
+</head>
+<body>
+
+<h2>Numerical Data Prediction for RA</h2>
+
+<form action="{{ url_for('predict_numerical') }}" method="POST">
+    <label>Age:</label>
+    <input type="number" name="age" required>
+
+    <label>Gender:</label>
+    <select name="gender" required>
+        <option value="0">Male</option>
+        <option value="1">Female</option>
+    </select>
+
+    <label>ESR (mm/hr):</label>
+    <input type="number" name="esr" step="0.1" required>
+
+    <label>CRP (mg/L):</label>
+    <input type="number" name="crp" step="0.1" required>
+
+    <label>RF (IU/mL):</label>
+    <input type="number" name="rf" step="0.1" required>
+
+    <label>Anti-CCP (U/mL):</label>
+    <input type="number" name="anti_ccp" step="0.1" required>
+
+    <button type="submit">Predict</button>
+</form>
+
+<h3>Reference Ranges</h3>
+<table>
+    <tr><th>Parameter</th><th>Normal Range</th><th>RA Indicative</th></tr>
+    <tr><td>ESR</td><td>0–20 (Male), 0–30 (Female)</td><td>>20 (Male), >30 (Female)</td></tr>
+    <tr><td>CRP</td><td>&lt;10 mg/L</td><td>>10 mg/L</td></tr>
+    <tr><td>RF</td><td>&lt;20 IU/mL</td><td>≥20 IU/mL</td></tr>
+    <tr><td>Anti-CCP</td><td>&lt;20 U/mL</td><td>≥20 U/mL</td></tr>
+</table>
+
+</body>
+</html>

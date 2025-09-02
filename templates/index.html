@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rheumatoid Arthritis (RA) Detection</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css">
+    <style>
+        body {
+            background-image: url('/static/hand_sample.jpg');
+            background-size: cover;
+            background-position: center;
+            font-family: Arial, sans-serif;
+        }
+        .card {
+            background-color: rgba(255, 255, 255, 0.9);
+            padding: 30px;
+            border-radius: 20px;
+            max-width: 600px;
+            margin: auto;
+            margin-top: 10%;
+            text-align: center;
+        }
+        .btn-custom {
+            padding: 10px 20px;
+            margin: 5px;
+            font-size: 16px;
+        }
+        img.logo {
+            max-width: 100px;
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+<body>
+    <div class="card shadow-lg">
+        <h2 class="mb-3">Rheumatoid Arthritis (RA) Detection</h2>
+        <img src="/static/hand_shake.jpg" class="logo mx-auto d-block" alt="RA Logo">
+        <p>Rheumatoid Arthritis (RA) is a chronic inflammatory disorder affecting joints, especially in the hands. This system helps in detecting RA through X-ray images and numerical clinical data.</p>
+        <div>
+            <a href="{{ url_for('xray') }}" class="btn btn-primary btn-custom">X-ray Image Prediction</a>
+            <a href="{{ url_for('predict_numerical') }}" class="btn btn-success btn-custom">Numerical Data Prediction</a>
+        </div>
+    </div>
+</body>
+</html>

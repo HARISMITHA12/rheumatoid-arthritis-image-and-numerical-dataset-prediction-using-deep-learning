@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>X-ray Image Prediction</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css">
+    <style>
+        body {
+            background-image: url('/static/ra_bg.jpg');
+            background-size: cover;
+            background-position: center;
+            font-family: Arial, sans-serif;
+        }
+        .card {
+            background-color: rgba(255, 255, 255, 0.9);
+            padding: 30px;
+            border-radius: 20px;
+            max-width: 600px;
+            margin: auto;
+            margin-top: 5%;
+            text-align: center;
+        }
+        .btn-custom {
+            padding: 10px 20px;
+            margin-top: 10px;
+            font-size: 16px;
+        }
+        img.preview {
+            max-width: 100%;
+            margin-top: 15px;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="card shadow-lg">
+        <h2 class="mb-3">X-ray Image Prediction</h2>
+        <form method="POST" action="{{ url_for('xray') }}" enctype="multipart/form-data">
+            <div class="mb-3">
+                <input type="file" name="xray_image" class="form-control" accept="image/*" required>
+            </div>
+            <button type="submit" class="btn btn-primary btn-custom">Predict</button>
+        </form>
+
+        {% if image_path %}
+            <img src="/{{ image_path }}" class="preview" alt="Uploaded Image">
+        {% endif %}
+
+        {% if prediction %}
+            <div class="alert alert-info mt-3">
+                <strong>Prediction:</strong> {{ prediction }}
+            </div>
+        {% endif %}
+
+        <a href="{{ url_for('home') }}" class="btn btn-secondary btn-custom">Back to Home</a>
+    </div>
+</body>
+</html>
